@@ -22,7 +22,6 @@ class CreatePawnshopsTable extends Migration
             $table->enum('item', ['Barang', 'Sertifikat', 'Kendaraan']);
             $table->string('nik');
             $table->string('item_photo');
-            $table->timestamps();
         });
     }
 

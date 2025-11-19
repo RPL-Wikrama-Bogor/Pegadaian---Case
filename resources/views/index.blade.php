@@ -130,7 +130,7 @@
                                     </div>
                                     <div class="form-group col-md-6" data-aos="fade-up" data-aos-delay="100">
                                         <label for="email">EMAIL</label>
-                                        <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" placeholder="Email address">
+                                        <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" placeholder="Email address">
                                         @error('email')
                                             <small class="text-danger">{{ $message }}</small>
                                         @enderror
@@ -155,7 +155,7 @@
                                     </div>
                                     <div class="form-group col-md-6" data-aos="fade-up" data-aos-delay="100">
                                         <label for="subject">NIK</label>
-                                        <input type="text" class="form-control @error('nik') is-invalid @enderror" id="subject" name="nik" placeholder="NIK">
+                                        <input type="email" class="form-control @error('nik') is-invalid @enderror" id="subject" name="nik" placeholder="NIK">
                                         @error('nik')
                                             <small class="text-danger">{{ $message }}</small>
                                         @enderror
@@ -184,7 +184,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <button type="submit" class="btn btn-warning btn-lg" data-aos="fade-up" data-aos-delay="300">Send Data</button>
+                                <button type="sumit" class="btn btn-warning btn-lg" data-aos="fade-up" data-aos-delay="300">Send Data</button>
                             </form>
                         </div>
                     </section>

@@ -75,10 +75,9 @@
           </a>
         </td>
         <td>
-            <a href="{{route('petugas.response.edit', $item['id'])}}" class="btn btn-success">Send Response</a>
+            <a href="{{route('petugas.response.edit')}}" class="btn btn-success">Send Response</a>
         </td>
       </tr>
-      @endif
       @endforeach
     </tbody>
     <!--Table body-->

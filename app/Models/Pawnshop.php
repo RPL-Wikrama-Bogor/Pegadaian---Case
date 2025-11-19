@@ -15,11 +15,10 @@ class Pawnshop extends Model
         'age',
         'phone_number',
         'nik',
-        'item',
         'item_photo',
     ];
 
-    public function response()
+    public function responses()
     {
         return $this->hasOne(Response::class);
     }

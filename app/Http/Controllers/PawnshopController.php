@@ -22,9 +22,9 @@ class PawnshopController extends Controller
         $user = $request->only('email', 'password');
         // authentication
         if (Auth::attempt($user)) {
-            if (Auth::user()->role == 'admin') {
+            if (Auth::user()->$role == 'admin') {
                 return redirect()->route('admin.data');
-            }else if (Auth::user()->role == 'petugas') {
+            }else if (Auth::user()->$role == 'petugas') {
                 return redirect()->route('petugas.data');
             }
         }else {
@@ -59,15 +59,15 @@ class PawnshopController extends Controller
     public function printPDF()
     {
         $data = Pawnshop::with('response')->get();
-        view()->share('data',$data);
+        view()->share('pawnshop',$data);
         $pdf = PDF::loadView('admin.print_pdf', $data)->setPaper('a4', 'landscape');
-        return $pdf->download('data_pegadaian_terverifikasi.pdf');
+        $pdf->download('data_pegadaian_terverifikasi.pdf');
     }
 
     public function printExcel()
     {
-        $file_name = 'data_pegadaian_terverifikasi'.'.xlsx';
-        return Excel::download(new PawnshopsExport, $file_name);
+        $file_name = 'data_pegadaian_terverifikasi'.'xlsx';
+        return Excel::download(PawnshopsExport, $file_name);
     }
     /**
      * Display a listing of the resource.

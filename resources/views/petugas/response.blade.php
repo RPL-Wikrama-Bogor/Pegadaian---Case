@@ -16,7 +16,7 @@
     <section class="w-50 d-block m-auto" id="form">
         <h2 class="faq-title" data-aos="fade-up">Create/Update Response</h2>
         <div class="row">
-            <form method="POST" action="{{route('petugas.response', $pawnshopId)}}" class="col-md-12 contact-form-wrapper">
+            <form methode="POST" action="{{route('petugas.response', $pawnshopId)}}" class="col-md-12 contact-form-wrapper">
                 @csrf
                 @method('PATCH')
                 <div class="row">
@@ -24,8 +24,8 @@
                         <label for="type">Type</label>
                         @if ($data)
                             <select name="type" id="type" style="height: 60px !important" class="form-control @error('type') is-invalid @enderror">
-                                <option value="Ditolak" {{$data['type'] == 'Ditolak' ? 'selected' : ''}}>Ditolak</option>
-                                <option value="Diterima" {{$data['type'] == 'Diterima' ? 'selected' : ''}}>Diterima</option>
+                                <option value="ditolak" {{$data['type'] == 'Ditolak' ? 'selected' : ''}}>Ditolak</option>
+                                <option value="diterima" {{$data['type'] == 'Diterima' ? 'selected' : ''}}>Diterima</option>
                             </select>
                             @error('type')
                                 <small class="text-danger">{{ $message }}</small>

@@ -22,7 +22,6 @@
         @endif
         <div class="row">
             <form method="POST" action="{{route('auth')}}" class="col-md-12 contact-form-wrapper">
-                @csrf
                 <div class="row">
                     <div class="form-group col-md-12" data-aos="fade-up">
                         <label for="email">Email</label>

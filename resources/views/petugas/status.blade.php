@@ -39,9 +39,9 @@
     </nav>
 
     <div class="px-5 my-3">
-      @if (Session::get('response'))
+      @if (session::get('response'))
             <div class="alert alert-success my-3">
-                {{Session::get('response')}}
+                {{session::get('response')}}
             </div>
       @endif
         <!--Table-->
@@ -69,7 +69,6 @@
     <!--Table body-->
     <tbody>
       @php
-          $no = 1;
           $search = '';
           if (@$_GET['search']) {
             $search = $_GET['search'];
@@ -92,7 +91,7 @@
             </a>
           </td>
           <td> {{$item->response['type']}} </td>
-          <td> {{is_null($item->response['shop_location']) ? '-' : $item->response['shop_location']}} </td>
+          <td> {{is_null($item->response['shop_location']) ? '-'}} </td>
           <td>
             {{ $item->response['updated_at'] }}
           </td>

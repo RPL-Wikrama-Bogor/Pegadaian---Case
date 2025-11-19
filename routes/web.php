@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PawnshopController;
-use App\Http\Controllers\ResponseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,13 +23,13 @@ Route::get('/login', function () {
 })->name('login');
 
 Route::post('/auth', [PawnshopController::class, 'auth'])->name('auth');
-Route::get('/logout', [PawnshopController::class, 'logout'])->name('logout');
+Route::get('/logout', [PawnshopController::class, ' logout'])->name('logout');
 
 Route::prefix('/pawnshop')->name('pawnshop')->group(function() {
     Route::post('/store', [PawnshopController::class, 'store'])->name('.store');
 });
 
-Route::middleware('cekRole:admin')->prefix('/admin')->name('admin')->group(function() {
+Route::middleware('cekRole:admin')->prefix('/admin')->name('admin.')->group(function() {
     Route::get('/data', [PawnshopController::class, 'dataAdmin'])->name('.data');
     Route::get('/print/pdf', [PawnshopController::class, 'printPDF'])->name('.print-pdf');
     Route::get('/print/excel', [PawnshopController::class, 'printExcel'])->name('.print-excel');
@@ -40,5 +39,5 @@ Route::middleware('cekRole:petugas')->prefix('/petugas')->name('petugas')->group
     Route::get('/data', [PawnshopController::class, 'dataPetugas'])->name('.data');
     Route::get('/data/status', [PawnshopController::class, 'dataStatus'])->name('.data.status');
     Route::get('/response/{pawnshop_id}', [ResponseController::class, 'edit'])->name('.response.edit');
-    Route::patch('/response/{pawnshop_id}', [ResponseController::class, 'update'])->name('.response');
+    Route::put('/response/{pawnshop_id}', [ResponseController::class, 'update'])->name('.response');
 });

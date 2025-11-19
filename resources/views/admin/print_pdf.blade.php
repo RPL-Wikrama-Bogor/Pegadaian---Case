@@ -55,19 +55,19 @@
             $no = 1;
         @endphp
         @foreach ($data as $item)
-            @if ($item['response'])
+            @if ($item->response)
             <tr class="table-info">
                 <th scope="row">{{$no++}}</th>
-                <td>{{$item['name']}}</td>
-                <td>{{$item['email']}}</td>
-                <td>{{$item['age']}}</td>
-                <td>{{$item['phone_number']}}</td>
-                <td>{{$item['nik']}}</td>
-                <td>{{$item['item']}}</td>
-                <td><img src="assets/img-upload/{{$item['item_photo']}}" width="80"></td>
-                <td>{{$item['response']['type']}}</td>
-                <td>{{$item['response']['shop_location']}}</td>
-                <td>{{\Carbon\Carbon::parse($item['response']['updated_at'])->format('j F, Y')}}</td>
+                <td>{{$item->name}}</td>
+                <td>{{$item->email}}</td>
+                <td>{{$item->age}}</td>
+                <td>{{$item->phone_number}}</td>
+                <td>{{$item->nik}}</td>
+                <td>{{$item->item}}</td>
+                <td><img src="assets/img-upload/{{$item->item_photo}}" width="80"></td>
+                <td>{{$item->response->type}}</td>
+                <td>{{$item->response->shop_location}}</td>
+                <td>{{\Carbon\Carbon::parse($item->response->updated_at)->format('j f, Y')}}</td>
             </tr>
             @endif
         @endforeach

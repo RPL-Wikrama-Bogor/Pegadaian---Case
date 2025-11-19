@@ -59,7 +59,6 @@ class ResponseController extends Controller
     public function edit($pawnshop_id)
     {
         $data = Response::where('pawnshop_id', $pawnshop_id)->first();
-        $pawnshopId = $pawnshop_id;
         return view('petugas.response', compact('data', 'pawnshopId'));
     }
 
