@@ -184,7 +184,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <button type="sumit" class="btn btn-warning btn-lg" data-aos="fade-up" data-aos-delay="300">Send Data</button>
+                                <button type="submit" class="btn btn-warning btn-lg" data-aos="fade-up" data-aos-delay="300">Send Data</button>
                             </form>
                         </div>
                     </section>

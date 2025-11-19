@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Pawnshop;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Excel;
 use App\Exports\PawnshopsExport;
 use Illuminate\Support\Facades\Storage;
@@ -95,11 +94,11 @@ class PawnshopController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(request $request)
     {
         $request->validate([
             'name' => 'required|min:3',
-            'email' => 'required|email:dns',
+            'email' => 'required',
             'phone_number' => 'required',
             'nik' => 'required|min:11',
             'age' => 'required|numeric|min:17',

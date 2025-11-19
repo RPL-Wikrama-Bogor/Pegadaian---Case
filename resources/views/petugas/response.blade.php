@@ -18,7 +18,7 @@
         <div class="row">
             <form methode="POST" action="{{route('petugas.response', $pawnshopId)}}" class="col-md-12 contact-form-wrapper">
                 @csrf
-                @method('PATCH')
+                @method('PUT')
                 <div class="row">
                     <div class="form-group col-md-12" data-aos="fade-up">
                         <label for="type">Type</label>
